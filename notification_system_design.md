@@ -249,3 +249,64 @@ System ko 100 users se 1M users tak scale karna hai
 - High performance
 - Low latency
 - Scalable system
+
+# Stage 5 - Notify All Users (System Redesign)
+
+## Problem
+
+We need to send notification to all users (millions of users)
+
+Direct sending is slow and not scalable ❌
+
+---
+
+## Solution
+
+### 1. Publish-Subscribe Model
+
+- Notification ek topic me publish hogi
+- Multiple users us topic ko subscribe karenge
+
+---
+
+### 2. Message Queue (Kafka / RabbitMQ)
+
+Flow:
+- Producer → notification send karega
+- Queue me store hoga
+- Multiple workers process karenge
+
+---
+
+### 3. Worker System
+
+- Workers parallel me notifications send karenge
+- Faster processing
+
+---
+
+### 4. WebSocket Broadcast
+
+- Server ek baar message bhejega
+- Sab connected clients receive karenge
+
+---
+
+### 5. Database Optimization
+
+- Har user ke liye alag insert avoid karenge
+- Bulk insert use karenge
+
+---
+
+## Final Flow
+
+Admin → Queue → Workers → Users
+
+---
+
+## Result
+
+- Fast delivery
+- Scalable system
+- No server crash
