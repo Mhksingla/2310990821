@@ -80,3 +80,78 @@ We will use WebSockets (Socket.IO)
 ## 5. Logging
 
 All APIs will use custom logging middleware (no console.log allowed)
+
+# Stage 2 - Database Design
+
+## Database Choice
+
+We will use **PostgreSQL (SQL Database)**
+
+### Why?
+- Structured data (notifications)
+- Easy querying (filter, pagination)
+- ACID properties (reliable)
+- Indexing support (performance)
+
+---
+
+## Tables
+
+### Users Table
+id (PK)
+name
+email
+
+
+### Notifications Table
+id (PK)
+type (Event | Result | Placement)
+message
+createdAt
+
+
+### UserNotifications Table
+id (PK)
+userId (FK)
+notificationId (FK)
+isRead (boolean)
+
+---
+
+## Relationships
+- One notification → many users
+- One user → many notifications
+
+---
+
+## Queries
+
+### 1. Get Notifications (with pagination)
+
+```sql
+SELECT n.id, n.type, n.message, n.createdAt, un.isRead
+FROM notifications n
+JOIN user_notifications un ON n.id = un.notificationId
+WHERE un.userId = 101
+ORDER BY n.createdAt DESC
+LIMIT 10 OFFSET 0;
+
+## Queries
+
+Get Notifications:
+
+SELECT * FROM notifications
+WHERE userId = 101
+ORDER BY createdAt DESC
+LIMIT 10;
+
+## Problems
+
+- Data jyada ho jayega
+- Query slow ho jayegi
+
+## Solutions
+
+- Indexing use karenge
+- Pagination use karenge
+- Redis caching use karenge
