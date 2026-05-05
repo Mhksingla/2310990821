@@ -155,3 +155,40 @@ LIMIT 10;
 - Indexing use karenge
 - Pagination use karenge
 - Redis caching use karenge
+
+# Stage 3 - Query Optimization
+
+SELECT * FROM notifications
+WHERE studentID = 1042 AND isRead = false
+ORDER BY createdAt ASC;
+## Is query correct?
+
+Yes, query logically correct hai.
+
+---
+
+## Why slow?
+
+- Table me bohot zyada data hai (millions of rows)
+- No indexing on studentID and isRead
+- ORDER BY createdAt sorting slow hai
+
+## Optimization
+
+We should use indexing:
+
+CREATE INDEX idx_student_read_created
+ON notifications(studentID, isRead, createdAt);
+
+## Should we add index on every column?
+
+No 
+
+- Index zyada hone se insert/update slow ho jata hai
+- Storage increase hoti hai
+
+Only important columns pe index lagana chahiye
+
+SELECT * FROM notifications
+WHERE type = 'Placement'
+AND createdAt >= NOW() - INTERVAL 7 DAY;
