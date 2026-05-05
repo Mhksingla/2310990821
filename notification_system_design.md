@@ -192,3 +192,60 @@ Only important columns pe index lagana chahiye
 SELECT * FROM notifications
 WHERE type = 'Placement'
 AND createdAt >= NOW() - INTERVAL 7 DAY;
+
+# Stage 4 - Scaling the System
+
+## Problem
+
+System ko 100 users se 1M users tak scale karna hai
+
+---
+
+## Solutions
+
+### 1. Load Balancer
+- Multiple servers use karenge
+- Requests evenly distribute hongi
+
+---
+
+### 2. Horizontal Scaling
+- Ek server ke bajaye multiple servers
+- Backend instances increase karenge
+
+---
+
+### 3. Database Scaling
+- Read replicas use karenge
+- Read aur write alag handle karenge
+
+---
+
+### 4. Caching (Redis)
+- Frequently accessed notifications cache me store
+- DB load kam hoga
+
+---
+
+### 5. Message Queue (Kafka / RabbitMQ)
+- Notifications async process hongi
+- System fast aur reliable hoga
+
+---
+
+### 6. WebSockets
+- Real-time notifications push karenge
+- Polling avoid karenge
+
+---
+
+### 7. CDN (optional)
+- Static data fast deliver karne ke liye
+
+---
+
+## Result
+
+- High performance
+- Low latency
+- Scalable system
